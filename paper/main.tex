@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\Pp}{\mathbf P}\newcommand{\cD}{\mathcal D}\newcommand{\Fr}{\mathrm{Fr}}\newcommand{\Max}{\mathrm{Max}}
+\newcommand{\sm}{\setminus}\newcommand{\ls}{\sigma^*}
+\title{Lower bounds for the path sum over causal sets}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study $Z(b)=\sum_Pe^{ibS(P)}$, summed over all partial orders $P$ on $n$ points, where $S$ is the Benincasa--Dowker--Glaser action, scaled so that $b$ is the phase per link. We prove that for every large $n$
+the sum is exponentially large in $n^2$ for most small $b$: $|Z(b)|\ge2^{(1/4-\eta)n^2}$ for all $|b|\le\varphi$ outside a set of relative measure at most $a\varphi/\eta+o(1)$, with $a=5.4$ in $d=4$.
+For such $b$ no class of $2^{o(n^2)}$ orders, such as sprinklings into Minkowski space of fixed dimension, dominates the sum.
+
+Scope: in $d=4$, $b=\frac4{\sqrt6}(\ell/\ell_p)^2$, so for more than half of the couplings $0<b\le0.02$ ($\ell\le0.11\,\ell_p$) the sum is at least $2^{\varepsilon n^2}$ with a small fixed $\varepsilon>0$. No single coupling $b\notin2\pi\mathbb Z$ is settled. For the plain action at $\ell\ge\ell_p$ we claim nothing, except near
+$b\in2\pi\mathbb Z$, where the phases repeat. There is no conflict with the suppression of layered orders found by Carlip, Carlip and Surya: their condition first holds at $\ell=1.136\,\ell_p$ and fails near $b\in2\pi\mathbb Z$. For the smeared action in $d=4$ with nonlocality scale $\xi\ge1.69\,\ell$, $a=0.29$, and the range reaches a few $\ell_p$.
+
+For large $n$ the sum is exponentially large in $n^2$ on at least 27 per cent of the circle of phases for the link action and for $d=2$, and on at least 1.4 per cent for $d=4$.
+For the link action we also find the law at weak coupling, $n^{-2}\log_2|Z|=\frac14-\frac{b^2}{32\ln2}+o(\varphi^2)$ in the mean over $|b|\le\varphi$.
+\end{abstract}
+
+\section{Result and scope}
+A causal set with $n$ elements is a partial order. $N_j(P)$ is the number of pairs $x<y$ in $P$ with exactly $j$ elements strictly between them; the pairs counted by $N_0$ are the \emph{links}. Let
+\[S(P)=\sum_{j\ge0}c_jN_j(P),\qquad Z(b)=\sum_{P\in\Omega}e^{ibS(P)},\]
+with real $c_j$, where $\Omega$ is the set of all partial orders on $\{1,\dots,n\}$ (labelled orders, $\Omega=\Omega_n$), or of the naturally labelled ones ($x<_Py$ only if $x<y$ as numbers), or of the isomorphism classes. We may assume $c_0\ge0$, because $-S$ gives the complex conjugate of $Z$.
+All logarithms are to base 2 unless written $\ln$. Put $N=\lfloor n^2/4\rfloor$ and
+\[F_n(b)=\frac{\log|Z(b)|}{n^2},\quad \kappa_n=\frac{\log|\Omega_n|}{n^2},\quad E_n=\frac1{n^2}\min\bigl\{\max_P(-S),\,\max_PS-c_0N\bigr\},\quad C_n=\frac{c_0}8+E_n .\]
+Both maxima in $E_n$ are non-negative. $\kappa_n\to\frac14$ (Kleitman and Rothschild \cite{KR}), and $F_n\le\kappa_n$ always.
+
+\begin{theorem}\label{A} Let $\kappa'_n=\kappa_n-\frac14+\frac1{4n^2}$, with $\frac{\log n!}{n^2}$ added in the case of isomorphism classes; $\kappa_n'\to0$. For every $n$ and every $y>0$
+\begin{equation}\label{main}\frac1\pi\int_{-\infty}^\infty\frac{y}{x^2+y^2}\bigl(\kappa_n-F_n(x)\bigr)dx\ \le\ \kappa'_n+\frac{C_n}{\ln2}\,y ,\qquad \kappa_n-F_n\ge0.\end{equation}
+Let $C=\limsup C_n<\infty$. Then:
+\begin{itemize}\itemsep0pt
+\item[(a)] for all $n$ and $\varphi>0$ the mean of $\kappa_n-F_n$ over $[-\varphi,\varphi]$ is at most $\pi(\kappa'_n+C_n\varphi/\ln2)$;
+\item[(b)] for fixed $\varphi>0$ this mean is at most $\frac{\pi C}{2\ln2}\varphi+o(1)$ as $n\to\infty$. So for $0<\eta<\frac14$ and every large $n$: $|Z(b)|\ge2^{(1/4-\eta)n^2}$ for all $b\in[-\varphi,\varphi]$ outside a set $B_n$ of relative measure at most $\frac{\pi C}{2\ln2}\cdot\frac\varphi\eta+o(1)$;
+\item[(c)] $\displaystyle\int_{-\infty}^\infty\Bigl(\frac14-\limsup_{n\to\infty}F_n(b)\Bigr)\frac{db}{b^2}\le\frac{\pi C}{\ln2}$.
+\end{itemize}\end{theorem}
+\begin{proof}
+Let $D^-=\max_P(-S(P))$ and $D^+=\max_PS(P)$. The function $G(b)=e^{iD^-b}Z(b)$ is a finite sum of exponentials $e^{ib(S(P)+D^-)}$ with non-negative frequencies, so it is bounded and analytic in the upper half-plane and continuous up to the real line, where $|G|=|Z|$. For a bounded analytic function
+that is not zero, $\log|G|$ is at most the Poisson integral of its boundary values \cite[Ch.~II, Sect.~4]{Gar}: for $y>0$
+\begin{equation}\label{jensen}\log|G(iy)|\le\frac1\pi\int_{-\infty}^\infty\frac y{x^2+y^2}\log|Z(x)|\,dx .\end{equation}
+Split the points into sets $A,B$ of sizes $\lfloor\frac n2\rfloor$, $\lceil\frac n2\rceil$ (for natural labels $A=\{1,\dots,\lfloor\frac n2\rfloor\}$). Every subset of $A\times B$ is a partial order whose relations are all links, so its action is $c_0$ times its size. All terms of $G(iy)$ are positive, hence
+$G(iy)\ge e^{-D^-y}(1+e^{-c_0y})^N$; for isomorphism classes divide by $n!$, since a class contains at most $n!$ labelled orders. In the lower half-plane the same argument with $e^{-iD^+b}Z(b)$ at $b=-iy$ gives (\ref{jensen}) with the left side at least
+$\log\bigl[e^{-D^+y}(1+e^{c_0y})^N\bigr]=\log\bigl[e^{-(D^+-c_0N)y}(1+e^{-c_0y})^N\bigr]$ (minus $\log n!$ for classes). Take the better of the two. The function $t\mapsto\log(1+e^{-t})$ is convex, positive, and has value $1$ and slope $-\frac1{2\ln2}$ at $0$, so it is at least $\max(0,1-\frac t{2\ln2})$, and $N\ge\frac{n^2-1}4$. So
+\[\frac1\pi\int\frac y{x^2+y^2}F_n(x)dx\ \ge\ \frac14-\frac1{4n^2}-\frac{c_0y}{8\ln2}-\frac{E_ny}{\ln2}\ \Bigl(-\frac{\log n!}{n^2}\Bigr)=\kappa_n-\kappa'_n-\frac{C_ny}{\ln2},\]
+which is (\ref{main}). (a) On $|x|\le y=\varphi$ the kernel is at least $\frac1{2\pi\varphi}$. (b) On $|x|\le\varphi$ the kernel is at least $\frac1\pi\frac y{\varphi^2+y^2}$, so the mean is at most $\frac{\pi(\varphi^2+y^2)}{2\varphi}\bigl(\frac{\kappa'_n}y+\frac{C_n}{\ln2}\bigr)$; let $n\to\infty$, then $y\to0$. The second statement is Markov's inequality, with $\kappa_n\ge\frac14-\frac1{4n^2}$.
+(c) Divide (\ref{main}) by $y$, let $n\to\infty$ (Fatou's lemma), then $y\to0$ (monotone convergence).
+\end{proof}
+
+The proof uses only that $Z$ is positive and large at imaginary $b$. It needs the whole action to be multiplied by $b$ and to be linear in the $N_j$; it does not need the $c_j$ to vanish for large $j$. If the $c_j$ depend on $n$, the statements hold with $C=\limsup C_n$.
+
+\begin{prop}\label{C} (i) For the link action $S=N_0$ one has $E_n=0$ for every $n$, so $C=\frac18$.
+(ii) Let $c_j$ not depend on $n$ and $c_j\to0$ as $j\to\infty$, for example $c_j=0$ for $j\ge K$. Then $C\le\frac{c_0}8+\frac14\min\{\sup_j(-c_j),\ \sup_jc_j-c_0\}$, where the first supremum is replaced by $0$ if it is negative.
+(iii) For the action in $d=2$, $(c_j)=(1,-2,1)$, $C=\frac18$. For the action in $d=4$, $(c_j)=(1,-9,16,-8)$, $C\le\frac18+\frac94=\frac{19}8$.\end{prop}
+\begin{proof} (i) $0\le N_0\le N$, because the graph of links has no triangle (Mantel). (ii) Fix $K$ and let $m$ be the number of edges of the graph of all pairs $x<z$ with fewer than $K$ elements between. A triangle in it is a chain $x<y<z$; for given $(x,z)$ there are at most $K-1$ such $y$, so there are $q\le(K-1)m$ triangles.
+An edge $uv$ lies in at least $d(u)+d(v)-n$ triangles, so $3q\ge\sum_ud(u)^2-mn\ge\frac{4m^2}n-mn$, and $m\le\frac{n^2}4+\frac34(K-1)n$. As $\sum_jN_j\le\frac{n^2}2$,
+$-S\le\sup_j\max(0,-c_j)\cdot m+\sup_{j\ge K}|c_j|\frac{n^2}2$ and $S\le\sup_jc_j\cdot m+\sup_{j\ge K}|c_j|\frac{n^2}2$. Let $n\to\infty$, then $K\to\infty$. (iii) follows from (ii).\end{proof}
+
+The constant $\frac{\pi C}{2\ln2}$ of Theorem~\ref{A}(b) is less than $0.284$ for the link action and for $d=2$, and less than $5.39$ for $d=4$.
+
+\begin{cor}\label{neg} Let $\mathcal F_n\subset\Omega$ be classes of orders with $|\mathcal F_n|=2^{o(n^2)}$. For every large $n$ and all $b\in[-\varphi,\varphi]\sm B_n$, with $B_n$ as in Theorem~\ref{A}(b), $\bigl|\sum_{P\in\mathcal F_n}e^{ibS(P)}\bigr|\le2^{-(1/4-\eta)n^2+o(n^2)}|Z(b)|$.\end{cor}
+\begin{prop}\label{mink} Let $n\ge\frac d2+1$. The number of partial orders on $\{1,\dots,n\}$ that can be realised by $n$ points of $d$-dimensional Minkowski space with its causal order is at most $(16e\,n/d)^{dn}=2^{O(dn\log n)}$. So Corollary~\ref{neg} applies to them.\end{prop}
+\begin{proof} The order is determined by the signs ($+$, $-$ or $0$) of the $n(n-1)$ polynomials $t_j-t_i$ and $(t_j-t_i)^2-|\vec x_j-\vec x_i|^2$, $i<j$, of degree at most 2 in $dn$ real variables. By Warren's theorem \cite{War}, in the form \cite[Sect.~5]{Alon}, $m$ polynomials of degree at most $D$ in $\nu\le2m$ variables have at most $(8eDm/\nu)^\nu$ sign patterns. See also Alon and Scheinerman \cite{AS}.\end{proof}
+
+\subsection*{In the variables used in physics}
+\emph{Plain action.} In $d=4$ the action is $\frac1\hbar S_{\rm BDG}=\frac4{\sqrt6}\frac{\ell^2}{\ell_p^2}(n-N_0+9N_1-16N_2+8N_3)$ (\cite{BD}, \cite[(41)]{DG}, \cite[(3.1)]{CCS1}; $\ell$ is the discreteness length and $\ell_p^2=8\pi\hbar G$). The term in $n$ is a common phase. So $|b|=\frac4{\sqrt6}(\ell/\ell_p)^2=1.633\,(\ell/\ell_p)^2$ with $(c_j)=(1,-9,16,-8)$. By Theorem~\ref{A}(b) with $\eta\to\frac14$, for every large $n$ the sum is at least $2^{\eps n^2}$, with some small fixed
+$\eps>0$, for more than half of the couplings $0<b\le\varphi$ if $\varphi\le0.023$, that is $\ell\le0.118\,\ell_p$, and for 90 per cent of them if $\varphi\le0.0046$, $\ell\le0.053\,\ell_p$. In $d=2$, $b=4$ is fixed, and the theorem says nothing about it.
+
+\emph{Smeared actions.} The action with nonlocality scale $\xi\ge\ell$ is, in $d=4$ and with $\epsilon=(\ell/\xi)^4$, $\frac1\hbar S_\epsilon=\frac4{\sqrt6}\frac{\ell^2}{\ell_p^2}\bigl(\epsilon^{1/2}n-\epsilon^{3/2}\sum_jf(j,\epsilon)N_j\bigr)$, where
+\[f(j,\epsilon)=(1-\epsilon)^j\Bigl[1-\frac{9\epsilon j}{1-\epsilon}+\frac{8\epsilon^2j(j-1)}{(1-\epsilon)^2}-\frac{4\epsilon^3j(j-1)(j-2)}{3(1-\epsilon)^3}\Bigr]\]
+(Dowker and Glaser \cite[(26), (42)]{DG}; \cite[(36), (37)]{Sur}). So $c_j=f(j,\epsilon)$, $c_0=1$ and $|b|=\frac4{\sqrt6}\,\epsilon^{3/2}(\ell/\ell_p)^2=\frac4{\sqrt6}\,(\ell/\xi)^6(\ell/\ell_p)^2$.
+\begin{prop}\label{smear} For $0<\epsilon\le\frac18$, in particular for $\xi\ge1.69\,\ell$, one has $f(j,\epsilon)\le1$ for all $j$, so $C=\frac18$ for this action.\end{prop}
+\begin{proof} Let $P_i=\binom ji\epsilon^i(1-\epsilon)^{j-i}$. Then $f(j,\epsilon)=P_0-9P_1+16P_2-8P_3$, and as $1-P_0\ge P_1+P_2+P_3$, it is enough that $15P_2\le10P_1+9P_3$. This is clear for $j\le1$. For $j\ge2$, $P_1P_3=\frac23\cdot\frac{j-2}{j-1}P_2^2$. If $j\ge17$, then $\frac{j-2}{j-1}\ge\frac{15}{16}$ and
+$10P_1+9P_3\ge2\sqrt{90P_1P_3}\ge15P_2$. If $2\le j\le16$, put $u=P_2/P_1=\frac{(j-1)\epsilon}{2(1-\epsilon)}\le\frac{j-1}{14}$. For $j\le10$ we have $u\le\frac23$ and $15P_2\le10P_1$. For $11\le j\le16$ we need $10-15u+6\frac{j-2}{j-1}u^2\ge0$; the left side is at least $10-15u+5.4u^2$, which decreases for $u\le\frac{15}{14}$ and is positive at $u=\frac{15}{14}$.
+Clearly $f(j,\epsilon)\to0$ as $j\to\infty$. Use Proposition~\ref{C}(ii) with $\sup_jc_j=c_0$.\end{proof}
+So for $\xi=2\ell$, where $|b|=0.0255\,(\ell/\ell_p)^2$, the sum is for every large $n$ at least $2^{\eps n^2}$ for at least 97 per cent of the couplings with $\ell\le\ell_p$ and for more than half of those with $\ell\le4\ell_p$ (percentages in terms of $b$ at fixed $\epsilon$). This is the range in which the theorem comes closest to couplings considered in the literature. It is remarked in \cite[Sect.~4]{CCS2} that the
+nonlocal actions reduce to the link action on the layered sets; the phase per link then has the small factor $(\ell/\xi)^6$.
+
+\subsection*{What is not claimed}
+(1) $B_n$ depends on $n$, and no single value of $b\notin2\pi\mathbb Z$ is settled: for a fixed $b$ only the statement (c) about the upper limit, that is about infinitely many $n$, is left. (2) We do not say which orders dominate the sum, only that classes with $2^{o(n^2)}$ members do not.
+The class of all orders that resemble some spacetime of arbitrary metric is not covered, since we know no such bound for its size. (3) Nothing is said about sums over a restricted class, such as two-dimensional orders, or all orders without the layered ones; the proof needs the $2^N$ orders of height 2. (4) Nothing is claimed for the plain action in $d=4$ with $\ell\ge\ell_p$, except near the points
+$b\in2\pi\mathbb Z$ of the next section.
+
+\section{Integer coefficients: the circle of phases}\label{circle}
+If all $c_j$ are integers, as in $d=2$ and $d=4$, then $Z(b+2\pi)=Z(b)$. So $|Z(2\pi k)|=|\Omega|$ for every integer $k$: all phases agree, and there is no cancellation at all. Theorem~\ref{A} holds around each of these points. In $d=4$ they are at $\ell=1.9615\sqrt k\,\ell_p$.
+
+\begin{prop}\label{arc} Let $c_j$ be integers that do not depend on $n$, $c_0=1$, and $E=\limsup E_n$. Then for each $\eta>0$ there is $\eps>0$ such that for every large $n$
+\[\bigl|\{b\in(-\pi,\pi]:|Z(b)|\ge2^{\eps n^2}\}\bigr|\ge4\sup_r\arctan\Bigl(\tfrac{1-r}{1+r}\tan\tfrac{\pi g(r)}2\Bigr)-\eta,\quad g(r)=\log(1+r)-4E\log\tfrac1r,\]
+where the supremum is over $0<r<1$ with $g(r)>0$. It is at least $1.71$ (27 per cent of the circle) for the link action and for $d=2$, and at least $0.092$ (1.4 per cent of the circle) for $d=4$. For every action with $E<\infty$ it is positive.\end{prop}
+\begin{proof} Let $r=e^{-y}$. As $F_n$ has period $2\pi$, the Poisson integral in (\ref{jensen}) becomes $\int_{-\pi}^\pi P_r(\theta)F_n(\theta)\frac{d\theta}{2\pi}$ with $P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}$. By the proof of Theorem~\ref{A} it is at least $\frac N{n^2}\log(1+r)-E_n\log\frac1r=\frac14g(r)-o(1)$ (up to replacing $E_n$ by $E$).
+Let $X=\{F_n\ge\eps\}$ and $\omega_r(X)=\int_XP_r\frac{d\theta}{2\pi}$. Then the integral is at most $\kappa_n\omega_r(X)+\eps$, so $\omega_r(X)\ge g(r)-4\eps-o(1)$. $P_r$ is even and decreasing in $|\theta|$, so among sets of given measure $\omega_r$ is largest for the arc $|\theta|\le\varphi$, where it equals
+$\frac2\pi\arctan(\frac{1+r}{1-r}\tan\frac\varphi2)$. This gives the bound. For the link action and $d=2$ we have $E=0$ (Proposition~\ref{C}), and $r=0.735$ gives $1.7168$. For $d=4$, $E\le\frac94$, and $r=0.99996$ gives $0.09288$. In general $1-g(r)\sim\frac{1+8E}{2\ln2}(1-r)$ as $r\to1$, so the expression tends to $4\arctan\frac{2\ln2}{\pi(1+8E)}>0$.\end{proof}
+
+\subsection*{Relation to the condition of Carlip, Carlip and Surya}
+Loomis and Carlip \cite{LC} and Carlip, Carlip and Surya \cite{CCS1,CCS2} show, to leading order in $n$, that the sum over two-layer orders, and over typical $K$-layer orders with $K\ll n$, is exponentially small under the condition \cite[(5)]{CCS2}
+\[\tan(b/2)>\bigl(\tfrac{27}4e^{-1/2}-1\bigr)^{1/2}=1.759,\qquad b=\beta_d(\ell/\ell_p)^{d-2} .\]
+In $d=4$ this begins at $b=2.108$, $\ell=1.136\,\ell_p$. Our range $b<0.02$ is at the opposite end, and there is no conflict. On two-layer orders their estimate \cite[(4.13)]{LC}, $|Z|\approx(2\cos\frac b2)^{n^2/4}$, is itself exponentially large for $|\cos\frac b2|>\frac12$; so it was known, to leading order, that weak coupling does not suppress these \emph{classes}. What is new here is a lower bound for the \emph{full} sum: the classes cannot cancel each other completely.
+
+One sentence in \cite{CCS2} needs a small restriction. After condition (5) it is said: ``This will be satisfied whenever $\ell>\ell_0$'', with $\ell_0\approx1.136\,\ell_p$ for $d=4$. The tangent is periodic, so the condition holds for $b\in(2.108,\pi)$ modulo $2\pi$. Since $|Z(b)|$ is even and, for $d=2,4$, $2\pi$-periodic, one can read it as $|\tan(b/2)|>1.759$, which is $b\in(2.108,4.175)$ modulo $2\pi$.
+In $d=4$ the first window is $1.136<\ell/\ell_p<1.599$. Between the windows the condition fails, and at $\ell=1.9615\sqrt k\,\ell_p$ every order, layered or not, has the same phase, so no class is suppressed. This does not affect the main result of \cite{CCS2}, the reduction of the action to the link action on layered orders.
+
+Mathur, Singh and Surya \cite[(3.26)]{MSS} found a class, three-layer orders on part of the elements, with the others forming an antichain, that is not suppressed for any coupling. In \cite[Sect.~4]{CCS2} and \cite{C} the role of the orders outside the typical layered classes is left open. An upper bound for the full sum, $|Z(b)|\le2^{-cn^2}|\Omega|$ for $bc_0\notin2\pi\mathbb Z$, is proved in \cite{Can}. We found no earlier lower bound for the full sum.
+
+\section{The link action: definitions and results}\label{link}
+From here on $S=N_0$ (the action of Section~\ref{circle} with $c_j=0$ for $j\ge1$) and labelled orders. We write $\theta$ for $b$,
+\[Z_n(z)=\sum_{P\in\Omega_n}z^{N_0(P)},\qquad h_n(\theta)=\frac{\log|Z_n(e^{i\theta})|}{n^2}=F_n(\theta),\qquad h(\theta)=\limsup_{n\to\infty}h_n(\theta).\]
+\begin{itemize}\itemsep0pt
+\item Theorem~\ref{B}: $h(\theta)\le\frac14-\min\{c(\eps),(\frac14-4\eps)\log\frac1{|\cos(\theta/2)|}\}$ with $c(\eps)=\eps^4/(1.2\cdot10^{11})$, $\eps\le\frac1{20}$, and $h(\pi)\le\frac14-4\cdot10^{-15}$.
+\item Theorem~\ref{C1}: $h_n(\theta)=\frac14+\frac14\log\cos\frac\theta2+o(\varphi^2)$ in the mean over $|\theta|\le\varphi$. This is $\frac14-\frac{\theta^2}{32\ln2}$ up to $O(\theta^4)$.
+\item Theorem~\ref{D}: for $|\theta|<72^\circ$ and for $\theta=\pi$ the sum over the orders with exactly $k$ maximal elements is at least $2^{an^2}$ for a suitable $k$, with $a=a(\theta)>0$; and the full sum with an additional phase $e^{i\gamma\cdot\#\{\text{maximal elements}\}}$ is at least $2^{(a-o(1))n^2}$ for almost every $\gamma$. Here $a(\theta)\to0$ as $|\theta|\to72^\circ$.
+\end{itemize}
+Theorem~\ref{A} is not used in the proofs of these three theorems.
+
+Two facts on graphs are used.
+
+(Q1) For each $\eta>0$ and $n\ge n(\eta)$ there are at most $2^{\eta n^2}$ graphs on $[n]=\{1,\dots,n\}$, each with fewer than $\eta n^3$ triangles, such that every triangle-free graph is contained in one of them (Erd\H os, Frankl and R\"odl \cite{EFR}; stronger forms in \cite{BMS}; proved in Lean in \cite{Can} as \texttt{QGCF.weak\_container}).
+
+(Q2) A graph with $n$ vertices, $m\ge1$ edges and $q$ triangles has a vertex partition $A\cup B$ with at most $\frac{n^2}4-m+\frac{3qn}m$ edges inside the parts. In particular $m\le\frac{n^2}4+\frac{3qn}m$.
+\begin{proof}[Proof of (Q2), as in \cite{Can}] Write $e(\cdot)$ for the number of edges inside a set, $N(x)$ for the neighbours of $x$, and $a(x)=e(N(x))+e(V\sm N(x))$. Counting degrees outside $N(x)$, $a(x)=\sum_{v\notin N(x)}d(v)-m+2e(N(x))$. Choose $x$ with probability $\frac{d(x)}{2m}$.
+With $w=\sum_{(x,v):xv\in E}d(x)d(v)$ (ordered pairs) the mean of the first sum is $\frac{4m^2-w}{2m}$. By H\"older $2m=\sum_{(x,v)}(d(x)d(v))^{1/3}d(x)^{-1/3}d(v)^{-1/3}\le w^{1/3}n^{2/3}$, so $w\ge\frac{8m^3}{n^2}$ and the mean is at most $2m-\frac{4m^2}{n^2}\le\frac{n^2}4$. Finally $\sum_x\frac{d(x)}{2m}2e(N(x))\le\frac nm\cdot3q$.\end{proof}
+
+\section{Hasse diagrams}\label{hasse}
+A \emph{Hasse diagram} is an acyclic directed graph $H$ on $[n]$ such that for no edge $(p,q)\in H$ there is a directed path of length $\ge2$ from $p$ to $q$ (such a path is called a \emph{bypass} of $(p,q)$).
+$P\mapsto\{\text{links of }P\}$ is a bijection from $\Omega_n$ to the set $\cD_n$ of Hasse diagrams; the inverse is the transitive closure. If $H\in\cD_n$ and $H'\subset H$, then $H'\in\cD_n$. The underlying graph of $H$ has no triangle.
+
+\begin{prop}\label{euler} $\cD_n\sm\{\emptyset\}$ is an abstract simplicial complex $\Gamma_n$ on the $n(n-1)$ ordered pairs, and $Z_n(-1)=\sum_{P}(-1)^{N_0(P)}=-\tilde\chi(\Gamma_n)$, the reduced Euler characteristic with sign changed.\end{prop}
+\begin{proof}$\tilde\chi=\sum_{F}(-1)^{|F|-1}$ over all faces including the empty one.\end{proof}
+
+\section{Cubes of Hasse diagrams}\label{cubes}
+Fix $s\ge1$ and an integer $\mu\ge1$. For $H\in\cD_n$ define:
+$R_1=\{1,\dots,s\}$; $Y$ = the vertices outside $R_1$ with at least $s/5$ $H$-neighbours in $R_1$; $R_2$ = the first $\min(s,|Y|)$ elements of $Y$; $R=R_1\cup R_2$.
+For $\sigma:[n]\to\{1,2,3\}$ call a pair $(u,v)$ $\sigma$-\emph{standard} if $\sigma(v)=\sigma(u)+1$. Let $\sigma=\sigma_H$ be the first map (in a fixed order) with the least number of non-$\sigma$-standard edges of $H$ that touch $R$.
+
+\emph{Process.} Start with $V=R$. At each stage let $J$ be the set of edges of $H$ that touch $V$, $W=[n]\sm V$; write $x\rightsquigarrow y$ if there is a directed path of length $\ge1$ with edges in $J$, and $x\preceq y$ if $x=y$ or $x\rightsquigarrow y$. A \emph{conflict} is an ordered pair $(u,v)$ of distinct elements of $W$ with
+\begin{itemize}\itemsep0pt
+\item[(C1)] $(u,v)\in H$ is not $\sigma$-standard; or
+\item[(C2)] $u\rightsquigarrow v$ and $\sigma(u)\ge\sigma(v)$; or
+\item[(C3)] $\sigma(u)=1$, $\sigma(v)=3$ and there is an edge $(p,q)\in J$ with $p\preceq u$, $v\preceq q$.
+\end{itemize}
+If there is a conflict, take the first one (fixed order) and add $u,v$ to $V$. Stop when there is none, or after $\mu$ steps. $H$ \emph{fails} if the process makes $\mu$ steps. If $H$ does not fail, let $V,J,W$ be the final ones and
+\[\Fr=\{(u,v)\in W^2:\ \sigma\text{-standard},\ u\not\rightsquigarrow v,\ \text{and there is no }(p,q)\in J\text{ with }p\preceq u,\ v\preceq q\}.\]
+
+\begin{prop}\label{cube} If $H$ does not fail, then $J\subset H\subset J\cup\Fr$; for every $S\subset\Fr$ the graph $H'=J\cup S$ is a Hasse diagram, does not fail, and has the same $\sigma,V,J,\Fr$. So the diagrams that do not fail are a disjoint union of Boolean intervals $[J,J\cup\Fr]$.\end{prop}
+\begin{proof}
+\emph{$H\cap W^2\subset\Fr$.} Let $(u,v)\in H\cap W^2$. It is standard since there is no (C1). A path $u\rightsquigarrow v$ in $J$ does not use $(u,v)$, which does not touch $V$; so it has length $\ge2$ and is a bypass. If $(p,q)\in J$, $p\preceq u$, $v\preceq q$, then $(p,q)\ne(u,v)$ and $p\preceq u\to v\preceq q$ is a bypass of $(p,q)$. Both are impossible.
+
+\emph{$H'$ is a Hasse diagram.} All edges of $H'$ inside $W$ are in $S$, all others in $J$. Follow a directed walk in $H'$ and look at its visits to $W$. Between consecutive visits there is either one edge of $S$, and $\sigma$ goes up by 1, or a path in $J$, and $\sigma$ goes up strictly because there is no (C2). So $\sigma$ increases strictly along the visits.
+A closed walk with an edge of $S$ would return to the same element of $W$, a contradiction; a closed walk in $J\subset H$ does not exist. So $H'$ is acyclic. Let $\pi$ be a bypass in $H'$ of the edge $(p,q)\in H'$.
+If $(p,q)\in S$, then $\sigma(q)=\sigma(p)+1$, so $\pi$ has no element of $W$ strictly between $p$ and $q$; so $\pi\subset J$ and $p\rightsquigarrow q$, against $(p,q)\in\Fr$.
+If $(p,q)\in J$: if $\pi$ has no edge of $S$, it is a bypass in $J\subset H$, impossible. If it has exactly one, $(u,v)$, then $p\preceq u$ and $v\preceq q$, against $(u,v)\in\Fr$. If it has at least two, then, as $\sigma$ increases strictly in $\{1,2,3\}$, there are exactly two, of the form $(u,w),(w,v)$ with $\sigma=1,2,3$; then $p\preceq u$, $v\preceq q$, and $(u,v)$ is a conflict (C3), impossible.
+
+\emph{Same data.} $R$ is determined by the edges at $R_1\subset V$, and $\sigma$ by the edges at $R\subset V$. At each stage $V_i\subset V$, so the edges touching $V_i$ are the same in $H$ and $H'$; the non-standard edges of $H$ and of $H'$ all lie in $J$. So all stages have the same conflicts, and so has the last one. $\Fr$ depends only on $J,\sigma,V$.
+\end{proof}
+
+\begin{remark}\label{nat} For naturally labelled orders use only $H$ with $(u,v)\in H\Rightarrow u<v$ and add the condition $u<v$ to $\Fr$; nothing else changes.\end{remark}
+
+\section{Few diagrams fail}\label{fail}
+\begin{prop}\label{few} Let $0<\eps\le\frac15$, $\delta=\eps^2/20000$, $c=\delta^2/300=\eps^4/(1.2\cdot10^{11})$, $s=\lceil\eps n\rceil$, $\mu=\lceil\eps n/10\rceil$. For $n\ge n_0(\eps)$ at most $2^{(1/4-c)n^2}$ diagrams $H\in\cD_n$ fail.\end{prop}
+\begin{proof}
+To each $H$ choose a linear order $\pi$ of $[n]$ along which all edges go up, and a graph $G\supset H$ from (Q1) with $\eta=c/20$. There are at most $n!\,2^{cn^2/20}$ pairs $(\pi,G)$. Fix one. If $e(G)\le(\frac14-2c)n^2$, there are at most $2^{(1/4-2c)n^2}$ graphs $H$. Let $e(G)>(\frac14-2c)n^2$.
+By (Q2) there is a partition $A\cup B$ with at most $3cn^2$ edges of $G$ inside $A$ or $B$. Then at least $(\frac14-5c)n^2$ edges of $G$ are between $A$ and $B$, so $|A|,|B|\ge0.49n$, at most $5cn^2$ pairs of $A\times B$ are \emph{missing} (not in $G$), and $e(G)\le(\frac14+3c)n^2$.
+Let $H$ be a uniformly random subset of the edges of $G$, directed upwards in $\pi$. We show
+\begin{equation}\label{fails}\Pp(H\in\cD_n\text{ and $H$ fails})\le2^{-6cn^2}.\end{equation}
+This gives at most $2^{(1/4-3c)n^2}$ failing $H$ for this $(\pi,G)$, and the proposition follows. ``Except for a small probability'' means: except for an event of probability at most $2^{-8cn^2}$; note $8c<0.03\delta^2$. We use $\Pp(\mathrm{Bin}(N,\frac12)\le xN)\le2^{-(1-H(x))N}$ for $x\le\frac12$ ($H(x)$ is the entropy). Let $k=\lceil\delta n\rceil$; there are at most $5cn^2\le k^2/60$ missing pairs.
+
+\emph{Step 1. The pattern of $\pi$.} Suppose there are $X_1,X_2,X_3,X_4$ with $k$ elements each, all of $X_i$ before all of $X_{i+1}$ in $\pi$, with $X_1,X_3$ in one of $A,B$ and $X_2,X_4$ in the other. Then $H\in\cD_n$ has small probability. Indeed, let $F_1$: at least $k/2$ elements of $X_1$ have fewer than $k/4$ $H$-neighbours in $X_2$. At most $k/6$ elements of $X_1$ have $\ge k/10$ missing pairs to $X_2$, so $\Pp(F_1)\le2^k2^{-(1-H(0.278))0.9k\cdot k/3}\le2^{k-0.044k^2}$. The same for $F_4$ with $X_4,X_3$.
+Let $F_2$: there are $Y\subset X_2,Y'\subset X_3$ with at least $k/4$ elements each and no edge of $H$ between; $\Pp(F_2)\le2^{2k-(1/16-1/60)k^2}$. Let $F_5$: there are $X_1'\subset X_1$, $X_4'\subset X_4$ with at least $k/2$ elements each and no edge between; $\Pp(F_5)\le2^{2k-(1/4-1/60)k^2}$.
+Outside $F_1,F_4,F_2,F_5$ there are an edge $(a,b')$, $a\in X_1,b'\in X_4$, and a path $a\to b\to a'\to b'$ with $b\in X_2,a'\in X_3$: a bypass.
+So we may assume there are no such $X_i$; then (\ref{fails}) will follow from the other steps.
+
+\emph{Step 2.} Read $\pi$ from the beginning. Let $t_1$ be the first moment when one of the parts has had $k$ elements; call this part $B$. Let $t_2>t_1$ be the first moment when $A$ has had $k$ elements after $t_1$ (it exists, as $|A|>2k$). Let $t_3>t_2$ be the first moment when $B$ has had $k$ elements after $t_2$; if there is none, $t_3=n$. By the assumption $A$ has fewer than $k$ elements after $t_3$.
+Let $M=(A\cap[1,t_2])\cup(A\cap(t_3,n])\cup(B\cap(t_2,t_3])$ (positions), so $|M|\le4k$. With $B_1=B\cap[1,t_2]$, $B_3=B\cap(t_3,n]$: in $\pi$, all of $B_1$ is before all of $A\sm M$, and this before all of $B_3$, and $B\sm M=B_1\cup B_3$. Let $\ls=1$ on $B_1$, $2$ on $A$, $3$ on $B\sm B_1$. So outside $M$ the map $\ls$ is non-decreasing along $\pi$, and every edge of $G$ between $A\sm M$ and $B\sm M$, directed by $\pi$, is $\ls$-standard.
+Let $M'$ be $M$ together with all $v$ that are in more than $n/40$ missing pairs; $|M'|\le4k+400cn\le6\delta n$ for large $n$.
+
+\emph{Step 3. $|R\cap A|,|R\cap B|\ge s/11$, except for a small probability.} One part, say $A$ (the parts are symmetric here), has at least $s/2$ elements of $R_1$. If $|R_1\cap B|\ge s/11$, done. Otherwise $|R_1\cap A|\ge\frac{10}{11}s$. At most $500cn^2/s$ elements of $B$ have $\ge s/100$ missing pairs to $R_1$. Every other element of $B\sm R_1$ has at least $0.899s$ $G$-neighbours in $R_1$, so it has fewer than $s/5$ $H$-neighbours there with probability at most $2^{-0.21s}$; independently for different elements. So, except for a probability $2^{n-0.1s^2}$, fewer than $s/2$ of them are not in $Y$, and $|Y\cap B|\ge0.49n-\frac s{11}-\frac s2-500cn^2/s\ge s$.
+An element of $A\cap Y$ has at least $\frac s5-\frac s{11}>\frac s{10}$ $G$-neighbours in $R_1\cap A$; there are at most $30cn^2/s\le s/2$ such elements. So $|R_2|=s$ and at least $s/2$ of its elements are in $B$.
+
+\emph{Step 4. $\sigma$ fits $G$ at $R$.} The number of edges of $G$ (directed by $\pi$) which are not $\ls$-standard is at most $3cn^2+4k\cdot0.51n\le2.1\delta n^2$ for large $n$ ($k\le\delta n+1$). So by the choice of $\sigma$ at most $2.1\delta n^2$ edges of $H$ touching $R$ are not $\sigma$-standard. For fixed $(R,\sigma)$ such that at least $10\delta n^2$ edges of $G$ touching $R$ are not $\sigma$-standard, this has probability at most $2^{-(1-H(0.21))10\delta n^2}\le2^{-2.5\delta n^2}$. There are at most $6^n$ pairs $(R,\sigma)$. So, except for a small probability, fewer than $10\delta n^2$ edges of $G$ touching $R$ are not $\sigma$-standard.
+
+\emph{Step 5. $\sigma=\ls+$const for most elements.} $A_R=(A\cap R)\sm M'$ and $B_R=(B\cap R)\sm M'$ have at least $\frac s{11}-6\delta n\ge\frac s{12}$ elements. Fewer than $s/24$ elements of $A_R$ are in more than $240\delta n^2/s\le0.012\eps n$ non-$\sigma$-standard edges of $G$ to $B$, and fewer than $s/48$ are in more than $240cn^2/s\le10^{-4}\eps n$ missing pairs. So there is $a_0\in A_R$ in neither set. Let $\kappa=\sigma(a_0)-2$. If $b\in B\sm M$ is joined to $a_0$ in $G$ by a $\sigma$-standard edge, then $\sigma(b)=\ls(b)+\kappa$. So this holds for all $b\in B\sm M$ except a set $E_B$ with at most $0.0121\eps n$ elements.
+In the same way at least $\frac s{12}-\frac s{24}-\frac s{48}=\frac s{48}>0.0121\eps n$ elements of $B_R$ are in neither of the corresponding sets; so one of them, $b_0$, is not in $E_B$. The edges at $b_0$ show $\sigma(a)=\ls(a)+\kappa$ for all $a\in A\sm M$ except a set $E_A$ of at most $0.0121\eps n$ elements. Put $X=M'\cup E_A\cup E_B$; $|X|\le0.025\eps n$.
+
+\emph{Step 6. Conflicts are expensive.} Let $H\in\cD_n$ and let $(u,v)$ be a conflict at some stage, $u,v\notin X$. \emph{Claim: $u,v$ are in the same part, and no $w$ in the other part, $w\notin M$, is an $H$-neighbour of both.}
+All edges and paths of $H$ go up in $\pi$, and $\sigma=\ls+\kappa$ at $u,v$.
+(C1): $u$ is before $v$, so $\ls(u)\le\ls(v)$, and $\ls(v)\ne\ls(u)+1$; so $\ls(u)=\ls(v)$ or $(\ls(u),\ls(v))=(1,3)$: same part. A common neighbour would give a triangle.
+(C2): there is a path in $H$ from $u$ to $v$; so $\ls(u)\le\ls(v)$, and with $\sigma(u)\ge\sigma(v)$ they are equal. A $w$ in the other part, $w\notin M$, is before both or after both. If $(w,u),(w,v)\in H$, then $w\to u\rightsquigarrow v$ is a bypass of $(w,v)$. If $(u,w),(v,w)\in H$, then $u\rightsquigarrow v\to w$ is a bypass of $(u,w)$.
+(C3): $\sigma(v)-\sigma(u)=2$, so $\ls(u)=1,\ls(v)=3$; both in $B$. If $w\in A\sm M$ is a neighbour of both, then $p\preceq u\to w\to v\preceq q$ is a bypass of $(p,q)\in H$. The claim is proved.
+
+If $H$ fails, there are $\mu\ge\eps n/10$ disjoint conflict pairs, at least $0.075\eps n$ of them avoid $X$, and at least $0.0375\eps n$ of these pairs lie in one and the same of the parts $A,B$. For fixed $u,v\notin M'$ in the same part there are at least $0.49n-4k-\frac n{20}\ge0.4n$ elements $w\notin M$ of the other part joined to both in $G$; so the event of the claim has probability at most $(\frac34)^{0.4n}\le2^{-0.166n}$. For disjoint pairs in the same part these events depend on disjoint sets of edges, so they are independent. The sets $M,M'$ depend only on $(\pi,G)$. There are at most $n^{n}$ families of disjoint pairs. The probability that such a family exists is at most $n^n2^{-0.166\cdot0.0375\eps n^2}\le2^{-0.006\eps n^2}$, which is small. This proves (\ref{fails}).
+\end{proof}
+
+\section{Upper bounds for the link action}
+\begin{lemma}\label{real} $(1+r)^{\lfloor n^2/4\rfloor}\le Z_n(r)\le(1+r)^{n^2/4}2^{o(n^2)}$, uniformly for $0\le r\le1$.\end{lemma}
+\begin{proof} The lower bound is the sum over the subsets of $A\times B$. For the upper bound sum over $(\pi,G)$ as in Section~\ref{fail}: $Z_n(r)\le n!\sum_G(1+r)^{e(G)}$ and $e(G)\le(\frac14+15\eta)n^2$ by (Q2).\end{proof}
+
+\begin{lemma}\label{small} With the notation of Proposition~\ref{few} the number of $H$ that do not fail and have $|\Fr(H)|<\tau n^2$ is at most $2^{(\tau+2.2\eps)n^2+o(n^2)}$, and at most $2^{(\beta(1-\beta)+\beta^2/4)n^2+o(n^2)}$ with $\beta=2.2\eps\le\frac12$ if $\Fr(H)=\emptyset$.\end{lemma}
+\begin{proof} $|V|\le2s+2\mu\le2.2\eps n+4$. $H$ is given by a linear order, $V$, $\sigma$, the edges touching $V$ (at most $2^{|V|n}$ choices when the linear order is given) and a subset of $\Fr$. If $\Fr=\emptyset$, all edges touch $V$; those inside $V$ form a triangle-free graph, for which there are $2^{|V|^2/4+o(n^2)}$ choices.\end{proof}
+
+\begin{theorem}\label{B} For $0<\eps\le\frac1{20}$, $n\ge n_0(\eps)$ and all $\theta$, with $\omega=|\cos(\theta/2)|$,
+\[|Z_n(e^{i\theta})|\le2\cdot2^{(1/4-c(\eps))n^2}+\omega^{(1/4-4\eps)n^2}|\Omega_n|,\qquad c(\eps)=\frac{\eps^4}{1.2\cdot10^{11}} .\]
+In particular $h(\theta)\le\frac14-(\frac14-4\eps)\log\frac1\omega$ for $|\theta|\le\theta_0(\eps)$. At $\theta=\pi$: $|Z_n(-1)|\le2^{(1/4-4\cdot10^{-15})n^2}$ for all large $n$.\end{theorem}
+\begin{proof} By Proposition~\ref{cube} the sum over an interval is $z^{|J|}(1+z)^{|\Fr|}$, of modulus $\omega^{|\Fr|}2^{|\Fr|}$. The intervals with $|\Fr|<(\frac14-4\eps)n^2$ contain at most $2^{(1/4-1.8\eps)n^2+o(n^2)}$ diagrams (Lemma~\ref{small}). Add the failing ones. For $\theta=\pi$ only the intervals with $\Fr=\emptyset$ contribute; take $\eps=0.15$, $\beta=0.33$: $\beta(1-\beta)+\beta^2/4<0.2484$, and $c(0.15)>4.2\cdot10^{-15}$.\end{proof}
+The constant for this action in \cite{Can} is $9\cdot10^{-30}$ in place of $4\cdot10^{-15}$. No attempt was made to have a good constant.
+
+\section{The exact law at weak coupling}
+\begin{theorem}\label{C1} For every $\eps'>0$ there is $\varphi_0>0$ such that for $0<\varphi\le\varphi_0$ and $n\ge n_1(\eps',\varphi)$
+\[\frac1{2\varphi}\int_{-\varphi}^{\varphi}\Bigl|h_n(\theta)-\tfrac14\log|1+e^{i\theta}|\Bigr|d\theta\le\eps'\varphi^2,\qquad h_n(\theta)\le\tfrac14\log|1+e^{i\theta}|+\eps'\theta^2+\eps'\varphi^2\ \ (|\theta|\le\varphi).\]
+Here $\frac14\log|1+e^{i\theta}|=\frac14+\frac14\log\cos\frac\theta2=\frac14-\frac{\theta^2}{32\ln2}+O(\theta^4)$. Consequently $h(\theta)\le\frac14-(1-o(1))\frac{\theta^2}{32\ln2}$ as $\theta\to0$, and for every $\eta>0$ the set of $\theta$ with $h(\theta)<\frac14-(1+\eta)\frac{\theta^2}{32\ln2}$ has density $0$ at $\theta=0$.\end{theorem}
+\begin{proof}
+\emph{Upper bound for complex $z$.} Let $|z|\le1$, $|z-1|\le4c(\eps)$, $\eps\le\frac1{20}$, $r=\frac{|1+z|}{1+|z|}\le1$. The intervals with $|\Fr|\ge(\frac14-4\eps)n^2$ contribute at most
+$\sum|z|^{|J|}(1+|z|)^{|\Fr|}r^{|\Fr|}\le r^{(1/4-4\eps)n^2}Z_n(|z|)\le|1+z|^{n^2/4}r^{-4\eps n^2}2^{o(n^2)}$. The rest is at most $2\cdot2^{(1/4-c)n^2}\le2|1+z|^{n^2/4}$, because $\log|1+z|\ge1+\log(1-2c)\ge1-4c$. So
+\begin{equation}\label{vn}v_n(z):=\frac{\log|Z_n(z)|}{n^2}-\frac14\log|1+z|\le4\eps\log\frac{1+|z|}{|1+z|}+o(1)\qquad(|z|\le1,\ |z-1|\le4c(\eps)),\end{equation}
+uniformly. With $\alpha=\arg z$, $\frac{(1+|z|)^2}{|1+z|^2}=1+\frac{2|z|(1-\cos\alpha)}{|1+z|^2}\le1+\frac{\alpha^2}{3.6}$, so the logarithm in (\ref{vn}) is at most $0.21\alpha^2$, and $|\alpha|\le1.01|z-1|$.
+
+\emph{Lower bound in the mean.} Put $z=\frac{1+i\zeta}{1-i\zeta}$. This maps the upper half-plane to the unit disc, $\zeta=iy$ to $\frac{1-y}{1+y}$ and $\zeta=\tan\frac\theta2$ to $e^{i\theta}$, and $|z-1|=\frac{2|\zeta|}{|1-i\zeta|}\le2|\zeta|$ for $\mathrm{Im}\,\zeta\ge0$. $V(\zeta)=v_n(z(\zeta))$ is subharmonic near the half-disc $K=\{|\zeta|\le4y,\mathrm{Im}\,\zeta\ge0\}$ if $8y\le4c(\eps)$, since $1+z\ne0$ there. By (\ref{vn}), $V\le4\eps\cdot0.21\cdot(1.01\cdot8y)^2+o(1)\le55\eps y^2+o(1)$ on $K$, and $V(iy)\ge-\frac1{4n^2}$ by Lemma~\ref{real}.
+The Poisson kernel of $K$ from $iy$ to the point $x$ of the diameter is $\frac y\pi\bigl(\frac1{x^2+y^2}-\frac{L^2}{L^4+x^2y^2}\bigr)$, $L=4y$ (reflection in the circle); for $|x|\le y$ it is at least $\frac y\pi(\frac1{2y^2}-\frac1{16y^2})\ge\frac{0.139}y$. So $V(iy)\le\int V$ (harmonic measure) gives $\frac{0.139}y\int_{-y}^yV^-dx\le55\eps y^2+o(1)$, and $\int_{-y}^y|V|dx\le510\eps y^3+o(1)$. With $y=\tan\frac\varphi2\le0.51\varphi$ and $d\theta\le2dx$ this is the first claim, with $\eps'=70\eps$. The second is (\ref{vn}) at $|z|=1$; it gives the bound for $h(\theta)$.
+
+\emph{Density.} Let $f_n(\theta)=h_n(\theta)-\frac14\log|1+e^{i\theta}|$, $\eta>0$, $X=\{\theta:h(\theta)<\frac14-(1+\eta)\frac{\theta^2}{32\ln2}\}$ and $\eta'=\frac\eta{64\ln2}$. For small $\theta\in X$ we have $\limsup_nf_n(\theta)<-\eta'\theta^2$. Let $0<\lambda<1$. Each small $\theta\in X$ with $\lambda\varphi\le|\theta|\le\varphi$ has
+$f_n(\theta)<-\eta'\lambda^2\varphi^2$ for all large $n$. By the first claim and Markov's inequality the set of $|\theta|\le\varphi$ with this inequality for a given $n\ge n_1(\eps',\varphi)$ has measure at most $\frac{2\varphi\eps'}{\eta'\lambda^2}$, and the measure of a lower limit of sets is at most the lower limit of the measures. So
+$|X\cap[-\varphi,\varphi]|\le2\varphi\bigl(\lambda+\frac{\eps'}{\eta'\lambda^2}\bigr)$. Let $\varphi\to0$, so that $\eps'\to0$, and then $\lambda\to0$.
+\end{proof}
+\begin{remark} Consider the sum over the three-layer diagrams: all sets of edges between neighbouring layers of an ordered partition of $[n]$ into a bottom, a middle and a top layer. It is $\sum_m\binom nm2^{n-m}(1+z)^{m(n-m)}$, and for $\theta$ near $0$ its exponent is $\frac14\log|1+z|$ too. (An order can occur for several partitions.) So at weak coupling the full sum has, in the mean, the same exponent as this sum. This is not a statement about which orders dominate.\end{remark}
+\begin{prop}[a conditional statement]\label{max} Let $D$ be a connected open set, $-1\notin D$, which contains a point of the positive real axis. If $|Z_n(z)|\le|1+z|^{n^2/4}2^{o(n^2)}$ locally uniformly in $D$, then, with $v_n$ as in (\ref{vn}), $v_n\to0$ in $L^1_{\rm loc}(D)$, and $\limsup_nn^{-2}\log|Z_n(z)|=\frac14\log|1+z|$ for all $z\in D$ outside a set of capacity $0$.\end{prop}
+\begin{proof} $v_n$ is subharmonic, locally bounded above, $\limsup v_n\le0$, and $v_n\ge-o(1)$ at a positive real point (for $r>1$ the lower bound of Lemma~\ref{real} holds too). So a subsequence converges in $L^1_{\rm loc}$ to a subharmonic $v\le0$ with $v=0$ at an interior point (Hartogs: $v(r)\ge\limsup v_n(r)$), so $v\equiv0$ by the maximum principle. The last claim is the Brelot--Cartan theorem \cite[Ch.~3]{Ran}. For the compactness in $L^1_{\rm loc}$ and Hartogs' lemma see \cite[Thm.~4.1.9]{Hor}.\end{proof}
+The hypothesis near $z=1$ is not proved. Even with it, a single $\theta$ would not be settled, since a countable set has capacity $0$.
+
+\section{Orders with a given number of maximal elements}
+For a graph $R$ let $I(R;z)=\sum z^{|T|}$ over the independent sets $T$. For a partial order $Q$ let $f_z(Q)=\sum_{\text{antichains}}z^{|T|}=I(\text{comparability graph};z)$.
+\begin{lemma}\label{ind} (a) $|I(R;-1)|\le4^{r/5}\rho^{d(R)}$ for a graph with $r$ vertices, where $\rho=3^{1/4}4^{-1/5}=0.9974$ and $d(R)$ is the least number of vertices whose deletion leaves a disjoint union of copies of $K_5$ (possibly the empty graph).
+(b) Let $|z|=1$, $q=|1+z|>g=\frac{1+\sqrt5}2$ (that is $|\theta|<72^\circ$). Then $|I(R;z)|\le q^r(g/q)^{\tau(R)}$, $\tau$ the vertex cover number.\end{lemma}
+\begin{proof} Induction on $r$; $r=0$ is clear. (a) Let $x=4^{1/5}\rho=3^{1/4}$. If $K_5$ is a component, $I(R)=-4I(R')$ and $d(R)\le d(R')$. Otherwise let $v$ have minimal degree $m$. If $m=0$, $I(R)=0$. Let $v_1,\dots,v_m$ be the neighbours of $v$. Removing them one by one, $I(R)=I(R-\{v_1,..,v_m\})-\sum_iI(R-X_i)$ with $X_i=N[v_i]\cup\{v_1,\dots,v_{i-1}\}$, and the first term is $0$ as $v$ is isolated there. $|X_i|\ge m+1$ and $d(R-X_i)\ge d(R)-|X_i|$, so $|I(R)|\le4^{r/5}\rho^{d(R)}\sum_ix^{-|X_i|}$.
+If $m\ne4$ the sum is at most $m3^{-(m+1)/4}\le1$, with equality for $m=3$. If $m=4$, some $|X_i|\ge6$ for a suitable numbering: if $N[v]$ is a clique, it is not a component, so some $v_i$ has degree $\ge5$; if not, take $v_1,v_2$ not adjacent, $X_2\supset N[v_2]\cup\{v_1\}$. So the sum is at most $3\cdot3^{-5/4}+3^{-6/4}<0.96$.
+(b) If there is no edge, $I=(1+z)^r$. Otherwise take $v$ of degree $m\ge1$: $I(R)=I(R-v)+zI(R-N[v])$ and $|I(R)|\le q^r(g/q)^{\tau(R)}(g^{-1}+g^{-m-1})\le q^r(g/q)^{\tau(R)}$.\end{proof}
+
+Let $Z_{n,k}(z)$ be the sum over the orders with exactly $k\ge1$ maximal elements, $m=n-k$. Removing the maximal elements $y$ leaves an order $Q$ on $m$ elements, and the lower links of $y$ are an arbitrary antichain of $Q$; the antichains together must contain all maximal elements of $Q$. By inclusion--exclusion
+\begin{equation}\label{ie}Z_{n,k}(z)=\binom nk\sum_{Q\in\Omega_m}z^{N_0(Q)}\sum_{S\subset\Max Q}(-1)^{|S|}f_z(Q\sm S)^k .\end{equation}
+\begin{prop}\label{upk} $|Z_{n,k}(-1)|\le2^{n}2^{m}|\Omega_m|4^{mk/5}$. So the orders with exactly $k=\lambda n$ maximal elements contribute at most $2^{(1/4-\lambda/10-3\lambda^2/20+o(1))n^2}$ at $\theta=\pi$.\end{prop}
+\begin{proof} (\ref{ie}), Lemma~\ref{ind}(a) and $\frac14(1-\lambda)^2+\frac25\lambda(1-\lambda)=\frac14-\frac\lambda{10}-\frac{3\lambda^2}{20}$.\end{proof}
+
+\begin{theorem}\label{D} (a) Let $z=e^{i\theta}$, $|\theta|<72^\circ$, $q=|1+z|$ and $C_1>\log3/\log(q/g)$. For large $n$ and $k\ge C_1m$: $|Z_{n,k}(z)|\ge\frac12\binom nkq^{mk}$.
+(b) Let $m=5j$, $C_2>\log3/\log(1/\rho)=421.6..$. For large $n$ and $k\ge C_2m$: $|Z_{n,k}(-1)|\ge\frac12\binom nk\frac{(5j)!}{j!}4^{jk}$.
+With $k=\lceil C_1m\rceil$ or $k=\lceil C_2m\rceil$ this gives $\max_k|Z_{n,k}(z)|\ge2^{(a-o(1))n^2}$, where in (a) $a=\frac{C_1}{(1+C_1)^2}\log q>0$ depends on $\theta$ ($a\to0.135$ as $\theta\to0$, $a\to0$ as $|\theta|\to72^\circ$), and $a=9.4\cdot10^{-4}$ in (b).
+(c) For $z$ as in (a) or (b) and almost every $\gamma\in\mathbf R$: $\bigl|\sum_{P\in\Omega_n}z^{N_0(P)}e^{i\gamma|\Max P|}\bigr|=2^{o(n^2)}\max_k|Z_{n,k}(z)|\ge2^{(a-o(1))n^2}$ for all $n\ge n(\gamma)$.\end{theorem}
+\begin{proof}
+(a) The antichain $Q$ gives $((1+z)^k-1)^m$ in (\ref{ie}), of modulus $q^{mk}(1-o(1))$ as $mq^{-k}\to0$. Let $\tau(Q)$ be the vertex cover number of the comparability graph; there are at most $\binom mt3^{tm}$ orders with $\tau(Q)=t$. As $\tau(Q\sm S)\ge\tau(Q)-|S|$, the other $Q$ give together at most
+$q^{mk}(1+g^{-k})^m\sum_{t\ge1}(m3^m(g/q)^k)^t=o(q^{mk})$.
+(b) If $Q$ is a union of $j$ chains with 5 elements, then $N_0(Q)=4j$ and the inner sum in (\ref{ie}) is $((-4)^k-(-3)^k)^j$; there are $(5j)!/j!$ such $Q$. If $Q$ has $d(Q)=t\ge1$ (for the comparability graph; $K_5$ is a chain), the inner sum is at most $4^{mk/5}\rho^{tk}(1+3^{-k/4})^m$, and there are at most $\binom mt3^{tm}\frac{(5j)!}{j!}$ such $Q$. Sum over $t$ as before.
+(c) $p(w)=\sum_kZ_{n,k}(z)w^k$ has degree $\le n$. It is not $0$, as $Z_{n,n}=1$. Let $w_i$ be its zeros, $M(p)$ its Mahler measure, $0<\varrho<1$, $|w|=1$. If $|w_i|\ge2$ then $|w-w_i|\ge\frac12|w_i|$. For the $n'$ zeros with $|w_i|<2$, Cartan's lemma \cite[Lect.~11]{Lev} gives $\prod|w-w_i|\ge\varrho^{n'}\ge(\varrho/2)^{n'}\prod\max(1,|w_i|)$ outside discs with sum of radii at most $2e\varrho$, which cover at most a length $2\pi e\varrho$ of the circle. By Mahler's inequality $|Z_{n,k}|\le\binom nkM(p)$. So $|p(w)|\ge(\varrho/2)^nM(p)\ge(\varrho/4)^n\max_k|Z_{n,k}|$ outside a set of measure $2\pi e\varrho$. Take $\varrho=n^{-2}$ and use Borel--Cantelli. The upper bound is trivial.\end{proof}
+The term $\gamma|\Max P|$ is of the form of the simplest boundary term for causal sets \cite[(9)]{BDJS}, in which the number of maximal elements of the part to the past of the hypersurface enters linearly.
+For $\gamma=0$ and $\theta=\pi$ nothing is decided: the terms with different $k$ could cancel.
+
+\section{Exact values}
+A program that adds one element at a time, up to isomorphism, gives the polynomials $Z_n(z)$ for $n\le11$, and $Z_{12}(-1)$. An independent program, which lists all sets of links for $n\le7$ and uses (\ref{ie}) for $n=8,9$, agrees at $z=-1,2,-3$. The values at $\theta=\pi$ are
+\begin{center}\begin{tabular}{r|rrrrrrrrr}
+$n$&1&2&3&4&5&6&7&8&9\\\hline
+$Z_n(-1)$&1&$-1$&7&$-61$&511&$-2821$&11887&$-439741$&2641471
+\end{tabular}\end{center}
+\[Z_{10}(-1)=140542859,\qquad Z_{11}(-1)=3263709967,\qquad Z_{12}(-1)=-188370947821 .\]
+The signs alternate up to $n=9$ only. The coefficients of $Z_n(z)$ for $n\le7$ are the rows of the sequence A342589 of the OEIS (R.~J.~Mathar). In floating-point arithmetic, no zero of $Z_n(z)$ with $7\le n\le11$ satisfies both $\bigl||z|-1\bigr|<\frac12$ and $|\arg z|<145^\circ$. This is only an observation; the numbers are too small to say anything about $h(\pi)$.
+
+\section{Open questions}
+\begin{enumerate}\itemsep0pt
+\item The exponent at a single coupling $b\notin2\pi\mathbb Z$, and the hypothesis of Proposition~\ref{max} near $z=1$, which would give the law of Theorem~\ref{C1} for all small $\theta$ outside a set of capacity $0$.
+\item The plain action in $d=4$ for $\ell\ge\ell_p$ away from $b\in2\pi\mathbb Z$. For the first window $2.108<b<4.175$ the layered classes are small, and we know nothing about the full sum except the upper bound of \cite{Can}.
+\item The analogue of Theorem~\ref{C1} for $d=2$ and $d=4$. There a change of one link also changes $N_1,N_2,\dots$
+\item At $\theta=\pi$: is $h(\pi)$ equal to $0$ or larger?
+\item Which orders give the main part of the sum at small $b$?
+\end{enumerate}
+
+\section*{Programs and checks}
+The programs at
+\begin{center}\texttt{https://github.com/arhancanli/quantavane-causal-set-lower-bound}\end{center}
+(folder \texttt{programs}) test the statements on small cases: inequality (\ref{main}) for all orders with $n\le7$ and three actions, Propositions~\ref{cube} and \ref{smear}, Lemma~\ref{ind}, formula (\ref{ie}), and all numerical constants. The proofs do not depend on them. Theorems of this paper are not yet formalised; the companion paper \cite{Can} is proved in Lean.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{Alon} N.~Alon, Tools from higher algebra, in: Handbook of Combinatorics, Vol.~2, Elsevier, 1995, 1749--1783.
+\bibitem{AS} N.~Alon, E.~R.~Scheinerman, Degrees of freedom versus dimension for containment orders, Order 5 (1988) 11--16.
+\bibitem{BMS} J.~Balogh, R.~Morris, W.~Samotij, The method of hypergraph containers, Proc.\ ICM 2018, arXiv:1801.04584.
+\bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
+\bibitem{BDJS} M.~Buck, F.~Dowker, I.~Jubb, S.~Surya, Boundary terms for causal sets, Class.\ Quantum Grav.\ 32 (2015) 205004, arXiv:1502.05388.
+\bibitem{Can} A.~Canli, The path sum over all causal sets is smaller than the number of causal sets by a factor $2^{-cn^2}$, preprint, December 2026, \texttt{https://github.com/arhancanli/quantavane-causal-set-sum}.
+\bibitem{C} S.~Carlip, Causal sets and an emerging continuum, arXiv:2405.14059.
+\bibitem{CCS1} P.~Carlip, S.~Carlip, S.~Surya, Path integral suppression of badly behaved causal sets, arXiv:2209.00327.
+\bibitem{CCS2} P.~Carlip, S.~Carlip, S.~Surya, The Einstein--Hilbert action for entropically dominant causal sets, arXiv:2311.18238.
+\bibitem{DG} F.~Dowker, L.~Glaser, Causal set d'Alembertians for various dimensions, Class.\ Quantum Grav.\ 30 (2013) 195016, arXiv:1305.2588.
+\bibitem{EFR} P.~Erd\H{o}s, P.~Frankl, V.~R\"odl, The asymptotic number of graphs not containing a fixed subgraph and a problem for hypergraphs having no exponent, Graphs Combin.\ 2 (1986) 113--121.
+\bibitem{Gar} J.~B.~Garnett, Bounded Analytic Functions, Academic Press, 1981.
+\bibitem{KR} D.~J.~Kleitman, B.~L.~Rothschild, Asymptotic enumeration of partial orders on a finite set, Trans.\ Amer.\ Math.\ Soc.\ 205 (1975) 205--220.
+\bibitem{Lev} B.~Ya.~Levin, Lectures on Entire Functions, Amer.\ Math.\ Soc., 1996.
+\bibitem{LC} S.~Loomis, S.~Carlip, Suppression of non-manifold-like sets in the causal set path integral, arXiv:1709.00064.
+\bibitem{MSS} A.~Mathur, A.~A.~Singh, S.~Surya, Entropy and the link action in the causal set path-sum, arXiv:2009.07623.
+\bibitem{Hor} L.~H\"ormander, The Analysis of Linear Partial Differential Operators I, 2nd ed., Springer, 1990.
+\bibitem{Ran} T.~Ransford, Potential Theory in the Complex Plane, Cambridge University Press, 1995.
+\bibitem{Sur} S.~Surya, The causal set approach to quantum gravity, Living Rev.\ Relativ.\ 22 (2019) 5, arXiv:1903.11544.
+\bibitem{War} H.~E.~Warren, Lower bounds for approximation by nonlinear manifolds, Trans.\ Amer.\ Math.\ Soc.\ 133 (1968) 167--178.
+\end{thebibliography}
+\end{document}
