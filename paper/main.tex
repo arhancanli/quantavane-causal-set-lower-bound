@@ -7,7 +7,7 @@
 \newcommand{\sm}{\setminus}\newcommand{\ls}{\sigma^*}
 \title{Lower bounds for the path sum over causal sets}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, December 2026}
+\date{Preprint, version 1.1, 23 December 2026}
 \begin{document}
 \maketitle
 
@@ -275,6 +275,14 @@ The signs alternate up to $n=9$ only. The coefficients of $Z_n(z)$ for $n\le7$ a
 The programs at
 \begin{center}\texttt{https://github.com/arhancanli/quantavane-causal-set-lower-bound}\end{center}
 (folder \texttt{programs}) test the statements on small cases: inequality (\ref{main}) for all orders with $n\le7$ and three actions, Propositions~\ref{cube} and \ref{smear}, Lemma~\ref{ind}, formula (\ref{ie}), and all numerical constants. The proofs do not depend on them. Theorems of this paper are not yet formalised; the companion paper \cite{Can} is proved in Lean.
+
+\section{Formal proof of the weak coupling bounds}\label{lean}
+Theorem \ref{A}, its constants for the link action, $d=2$ and $d=4$, and Corollary \ref{neg} are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib. Nothing is assumed, and the proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The names, in the name space \texttt{QGCLow}, are
+\texttt{main\_ineq} (inequality (\ref{main})), \texttt{weak\_coupling} (part (b), for labelled orders, naturally labelled orders and isomorphism classes), \texttt{link\_action}, \texttt{two\_dim}, \texttt{four\_dim} (the constants $0.284$, $0.284$ and $5.39$), and \texttt{small\_classes} (Corollary \ref{neg}).
+The bound $|\Omega_n|\le2^{n^2/4+o(n^2)}$, which the text quotes from \cite{KR}, is proved there too (\texttt{card\_orders\_le}), from the container theorem of \cite{Can}. The proof in Lean uses Jensen's formula on discs, a Moebius map and Fatou's lemma in place of the Poisson inequality for the half-plane.
+
+Differences: where $Z(b)=0$ the logarithm is $0$ by convention in Lean; these $b$ have measure zero, which is proved. Part (c) is proved with a real-valued upper limit, which is weaker where the upper limit is $-\infty$. Proposition \ref{C}(ii) is proved for $c_j=0$, $j\ge K$. Not in Lean: the smeared action, the count for Minkowski space, the statements about the circle of phases, and Sections 3 to 9.
+The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.

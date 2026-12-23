@@ -1,6 +1,6 @@
 # Lower bounds for the path sum over causal sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.0: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed. Not yet formalised.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.1: [`paper/main.pdf`](paper/main.pdf). Main theorem proved in Lean 4. Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum Z(b) over all of them, weighted by exp(i b S) with the Benincasa-Dowker-Glaser action S. Here S is scaled so that b is the phase per link.
 How large is the whole sum?
@@ -26,6 +26,18 @@ The upper bound for the full sum is in [quantavane-causal-set-sum](https://githu
 ## The idea
 At imaginary b the sum has only positive terms, and the orders of height 2 alone make it at least 2^(n²/4) in size near b = 0. The logarithm of the modulus of an analytic function is subharmonic, so its value at a point is at most an average of its
 values on the real line. A sum that is large at imaginary b therefore cannot be small for most small real b. The proof takes half a page.
+
+## The main theorem is checked by Lean
+The theorem above, for the link action, d = 2 and d = 4, and its consequence for small classes are proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms.
+
+| Statement | Lean name |
+|---|---|
+| the inequality behind the theorem | `QGCLow.main_ineq` |
+| the theorem for general actions; labelled orders, natural labels, isomorphism classes | `QGCLow.weak_coupling` |
+| the constants 0.284, 0.284 and 5.39 | `QGCLow.link_action`, `QGCLow.two_dim`, `QGCLow.four_dim` |
+| no class of 2^(o(n²)) orders dominates | `QGCLow.small_classes` |
+
+[The workflow "Lean proof"](https://github.com/arhancanli/quantavane-causal-set-lower-bound/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine and replays it through Lean's kernel. Not in Lean: the smeared action, the count for Minkowski space, the circle of phases, and the finer results for the link action. What Lean cannot check is whether the definitions say what they should: see `link_action` in `lean/QGCLowRange.lean`, which is written out in full, and `Z`, `F`, `kap` in `lean/QGCLowSum.lean`.
 
 ## Programs
 `programs/` contains tests of the statements on small cases, in Python and C; see `programs/README.txt`. The proofs do not depend on them.
