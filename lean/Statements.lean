@@ -18,3 +18,13 @@ import QGCLowIso
 #print axioms QGCLow.four_dim
 #print axioms QGCLow.card_orders_le
 #print axioms QGCLow.link_action_iso
+#check @QGCLow.main_ineq_w
+#print axioms QGCLow.main_ineq_w
+#check @QGCLow.mean_all_n
+#print axioms QGCLow.mean_all_n
+#check @QGCLow.part_c
+#print axioms QGCLow.part_c
+#check @QGCLow.zeros_null
+#print axioms QGCLow.zeros_null
+#check @QGCLow.Cn_range
+#print axioms QGCLow.Cn_range

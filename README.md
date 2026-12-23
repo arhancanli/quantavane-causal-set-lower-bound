@@ -1,6 +1,6 @@
 # Lower bounds for the path sum over causal sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.1: [`paper/main.pdf`](paper/main.pdf). Main theorem proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.2: [`paper/main.pdf`](paper/main.pdf). Main theorem proved in Lean 4. Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum Z(b) over all of them, weighted by exp(i b S) with the Benincasa-Dowker-Glaser action S. Here S is scaled so that b is the phase per link.
 How large is the whole sum?
@@ -32,7 +32,7 @@ The theorem above, for the link action, d = 2 and d = 4, and its consequence for
 
 | Statement | Lean name |
 |---|---|
-| the inequality behind the theorem | `QGCLow.main_ineq` |
+| the inequality behind the theorem, for labelled and naturally labelled orders; for isomorphism classes | `QGCLow.main_ineq`; `QGCLow.main_ineq_w` |
 | the theorem for general actions; labelled orders, natural labels, isomorphism classes | `QGCLow.weak_coupling` |
 | the constants 0.284, 0.284 and 5.39 | `QGCLow.link_action`, `QGCLow.two_dim`, `QGCLow.four_dim` |
 | no class of 2^(o(n²)) orders dominates | `QGCLow.small_classes` |
