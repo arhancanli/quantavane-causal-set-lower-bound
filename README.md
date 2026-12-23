@@ -1,6 +1,6 @@
 # Lower bounds for the path sum over causal sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.2: [`paper/main.pdf`](paper/main.pdf). Main theorem proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.3: [`paper/main.pdf`](paper/main.pdf). Main theorem proved in Lean 4. Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum Z(b) over all of them, weighted by exp(i b S) with the Benincasa-Dowker-Glaser action S. Here S is scaled so that b is the phase per link.
 How large is the whole sum?
@@ -19,7 +19,7 @@ action, and for the smeared action in d = 4 with ξ ≥ 1.69 ℓ. The set may de
 - Link action, weak coupling: log₂|Z|/n² = 1/4 - b²/(32 ln 2) + o(φ²) in the mean over |b| ≤ φ.
 - Link action, b = π: an upper bound with an explicit constant, exact values up to n = 12, and lower bounds for the sums over orders with a fixed number of maximal elements.
 
-**Earlier work.** Loomis and Carlip (1709.00064) computed the sum over two-layer orders to leading order; it is large at weak coupling and small in a window of larger couplings that begins at ℓ = 1.136 ℓ_p for d = 4 (value corrected in 2311.18238). Mathur, Singh and Surya (2009.07623) found a class that no coupling suppresses.
+**Earlier work.** Loomis and Carlip (1709.00064) computed the sum over two-layer orders to leading order; it is large at weak coupling and small in a window of larger couplings that begins at ℓ = 1.136 ℓ_p for d = 4 (value corrected in 2311.18238). Mathur, Singh and Surya (2009.07623) showed that the link action suppresses the typical three-layer orders in the same range, and found a class of orders that no coupling suppresses.
 Carlip, Carlip and Surya (2209.00327, 2311.18238) treated typical layered orders with the full action. We found no earlier lower bound for the sum over all orders. If you know one, please open an issue and it will be credited.
 The upper bound for the full sum is in [quantavane-causal-set-sum](https://github.com/arhancanli/quantavane-causal-set-sum).
 
