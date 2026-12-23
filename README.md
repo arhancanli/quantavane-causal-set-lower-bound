@@ -1,6 +1,6 @@
 # Lower bounds for the path sum over causal sets
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.3: [`paper/main.pdf`](paper/main.pdf). Main theorem proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.4: [`paper/main.pdf`](paper/main.pdf). Main theorem proved in Lean 4. Not peer reviewed.
 
 In causal set theory spacetime is a finite partial order, and quantum gravity is a sum Z(b) over all of them, weighted by exp(i b S) with the Benincasa-Dowker-Glaser action S. Here S is scaled so that b is the phase per link.
 How large is the whole sum?
@@ -20,7 +20,11 @@ action, and for the smeared action in d = 4 with ξ ≥ 1.69 ℓ. The set may de
 - Link action, b = π: an upper bound with an explicit constant, exact values up to n = 12, and lower bounds for the sums over orders with a fixed number of maximal elements.
 
 **Earlier work.** Loomis and Carlip (1709.00064) computed the sum over two-layer orders to leading order; it is large at weak coupling and small in a window of larger couplings that begins at ℓ = 1.136 ℓ_p for d = 4 (value corrected in 2311.18238). Mathur, Singh and Surya (2009.07623) showed that the link action suppresses the typical three-layer orders in the same range, and found a class of orders that no coupling suppresses.
-Carlip, Carlip and Surya (2209.00327, 2311.18238) treated typical layered orders with the full action. We found no earlier lower bound for the sum over all orders. If you know one, please open an issue and it will be credited.
+Carlip, Carlip and Surya (2209.00327, 2311.18238) treated typical layered orders with the full action.
+Four preprints on Zenodo, all older than the first version of this paper, study exact sums over classes of layered orders; none treats the sum over all orders. S. Kaneko ([7 October 2026](https://doi.org/10.5281/zenodo.23128024)) finds a class of three-layer orders whose sum with the link action grows like exp(0.049 n²) at a coupling where the leading-order estimates predict suppression. An anonymous preprint ([2 December 2026](https://doi.org/10.5281/zenodo.24751936)) shows for two-layer orders that the exact sums do not follow the leading-order estimate; with each isomorphism class counted once, the sum is exponentially large in n² at phase π per link, and for infinitely many n on a set of couplings of positive measure in the window where suppression was predicted. D. Rozhkov ([6 December 2026](https://doi.org/10.5281/zenodo.24890587)) and D. V. Vi ([14 December 2026](https://doi.org/10.5281/zenodo.25191827)) study three-layer orders with the full action in d = 4. The proof in the anonymous preprint has the same pattern as ours and is earlier: a sum that is large at one point cannot be small at most couplings nearby. We found these works on 23 December 2026, after version 1.3 was public.
+We found no earlier lower bound for the sum over all orders. If you know one, please open an issue and it will be credited.
+
+**Version 1.4** adds this credit. The theorems, the proofs, the Lean files and the programs are unchanged.
 The upper bound for the full sum is in [quantavane-causal-set-sum](https://github.com/arhancanli/quantavane-causal-set-sum).
 
 ## The idea
